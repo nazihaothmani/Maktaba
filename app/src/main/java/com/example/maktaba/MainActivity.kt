@@ -4,30 +4,35 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.example.maktaba.data.repository.BookRepository
-import com.example.maktaba.domain.usecase.GetBooksUseCase
-import com.example.maktaba.presentation.screens.BookListScreen
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import dagger.hilt.android.AndroidEntryPoint
+import com.example.maktaba.presentation.book.BookListView
+import com.example.maktaba.presentation.category.CategoryListView
 import com.example.maktaba.presentation.theme.MaktabaTheme
-import com.example.maktaba.presentation.viewmodel.BookViewModel
 
-/**
- * Main Activity - Entry point of the application
- * Sets up the MVVM architecture and displays the BookListScreen
- */
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        
-        // Manual Dependency Injection (Simple approach for learning)
-        // In a real app, you would use Hilt or Koin for DI
-        val bookRepository = BookRepository()
-        val getBooksUseCase = GetBooksUseCase(bookRepository)
-        val bookViewModel = BookViewModel(getBooksUseCase)
-        
+
         setContent {
             MaktabaTheme {
-                BookListScreen(viewModel = bookViewModel)
+                var showCategories by remember { mutableStateOf(false) }
+
+                if (showCategories) {
+                    CategoryListView(
+                        onBackClick = { showCategories = false }
+                    )
+                } else {
+                    BookListView(
+                        onCategoriesClick = { showCategories = true }
+                    )
+                }
             }
         }
     }
