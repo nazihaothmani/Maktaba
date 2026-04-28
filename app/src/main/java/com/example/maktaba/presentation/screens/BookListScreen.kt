@@ -20,7 +20,8 @@ import com.example.maktaba.presentation.viewmodel.BookViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BookListScreen(
-    viewModel: BookViewModel
+    viewModel: BookViewModel,
+    onShowCategoriesClick: () -> Unit
 ) {
     val books by viewModel.books.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
@@ -69,7 +70,12 @@ fun BookListScreen(
                 Button(onClick = { viewModel.showLongBooks() }) {
                     Text("Books > 400 pages")
                 }
-                Spacer(modifier = Modifier.height(16.dp))
+
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+            Button(onClick = onShowCategoriesClick) {
+                Text("Show Categories")
             }
 
             Box(
